@@ -196,6 +196,8 @@ grid();
 // carousel
 const car=document.querySelector("[data-car]"),tr=car.querySelector(".track"),cap=car.querySelector("[data-cap]");
 tr.innerHTML=slides.map(([s,k])=>`<img src="img/${s}" alt="${esc(nm(P[byS[k]][1]))}" data-open="${k}">`).join("");
+// per-photo notes under a photo in the viewer: {slug: {photo number: [fr, en]}}
+const NOTE={"outpost-suite":{1:["Photo de chantier, photo finale à venir","Construction photo, final photo to come"]}};
 const CITY={treehouse:"Sainte-Adèle"};let ci=0;function go(i){ci=(i+slides.length)%slides.length;tr.scrollTo({left:tr.clientWidth*ci,behavior:"smooth"});cap.textContent=(nm(P[byS[slides[ci][1]]][1]).split(",")[0]+", "+(CITY[slides[ci][1]]||"Montréal")).toUpperCase()}
 go(0);
 car.querySelector("[data-cprev]").addEventListener("click",e=>{e.stopPropagation();go(ci-1)});
@@ -214,7 +216,7 @@ function vfr(v,n,t){const ti=`${esc(nm(n))}, ${t.video}`,al=`loading="lazy" allo
  return `<div class="vfr"><iframe src="https://www.youtube-nocookie.com/embed/${v}?rel=0" title="${ti}" ${al}></iframe></div>`}
 function open(i,keep){cur=(i+P.length)%P.length;const [s,n,,c,co,cr=[],pr=[],url="",yt="",yx=[]]=P[cur],t=T[L];
  V.querySelector("#vtitle").textContent=nm(n);
- let h="";for(let k=1;k<=c;k++){const who=cr[k-1];h+=`<figure><img src="img/${s}-${k}.jpg" alt="${esc(nm(n))}, ${k}/${c}" ${k>2?'loading="lazy"':''}>${who?`<figcaption>${t.photo} : ${esc(who)}</figcaption>`:""}</figure>`}
+ let h="";for(let k=1;k<=c;k++){const who=cr[k-1];h+=`<figure><img src="img/${s}-${k}.jpg" alt="${esc(nm(n))}, ${k}/${c}" ${k>2?'loading="lazy"':''}>${(()=>{const nt=(NOTE[s]||{})[k],a=[];if(nt)a.push(esc(L==="en"?nt[1]:nt[0]));if(who)a.push(`${t.photo} : ${esc(who)}`);return a.length?`<figcaption>${a.join(" · ")}</figcaption>`:""})()}</figure>`}
  h+=`<div class="vmeta">`+co.map(([w,fr,en])=>`<p>${esc(nm(w))} : ${L==="en"?en:fr}</p>`).join("")+(pr.length?`<p class="vsp">${t.press} : ${pr.map(([a,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(a)}</a>`).join(" · ")}</p>`:"")+(Array.isArray(yt)?`<p class="vsp">${t.vlink} : <a href="${yt[0]}" target="_blank" rel="noopener">${esc(nm(yt[1]))}</a></p>`:"")+(url?`<p class="vsp">${t.site} : <a href="${url}" target="_blank" rel="noopener">${esc(url.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,""))}</a></p>`:"")+`</div>`+((()=>{const vs=[...(yt&&!Array.isArray(yt)?[yt]:[]),...yx];const vt=v=>/^https:\/\/www\.(facebook|instagram)\.com\//.test(v),up=vs.filter(vt),wd=vs.filter(v=>!vt(v));return vs.length?`<div class="vvid">${up.length?`<div class="vrow">${up.map(v=>vfr(v,n,t)).join("")}</div>`:""}${wd.map(v=>vfr(v,n,t)).join("")}</div>`:""})());
  if(L==="en")h=h.replace(/ : /g,": ");
  VB.innerHTML=h;
