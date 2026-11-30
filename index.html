@@ -197,7 +197,7 @@ grid();
 const car=document.querySelector("[data-car]"),tr=car.querySelector(".track"),cap=car.querySelector("[data-cap]");
 tr.innerHTML=slides.map(([s,k])=>`<img src="img/${s}" alt="${esc(nm(P[byS[k]][1]))}" data-open="${k}">`).join("");
 // per-photo notes under a photo in the viewer: {slug: {photo number: [fr, en]}}
-const NOTE={"outpost-suite":{1:["Photo de chantier, photo finale à venir","Construction photo, final photo to come"]}};
+const NOTE={"outpost-suite":{1:["Vue en cours de chantier, photo finale à venir","View during construction, final photo to come"]}};
 const CITY={treehouse:"Sainte-Adèle"};let ci=0;function go(i){ci=(i+slides.length)%slides.length;tr.scrollTo({left:tr.clientWidth*ci,behavior:"smooth"});cap.textContent=(nm(P[byS[slides[ci][1]]][1]).split(",")[0]+", "+(CITY[slides[ci][1]]||"Montréal")).toUpperCase()}
 go(0);
 car.querySelector("[data-cprev]").addEventListener("click",e=>{e.stopPropagation();go(ci-1)});
