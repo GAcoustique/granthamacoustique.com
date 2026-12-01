@@ -77,7 +77,7 @@ footer{padding:48px var(--pad) 32px;font-size:12px;color:var(--mute)}
 .vmeta a{border-bottom:1px solid #bbb}
 .vvid{max-width:760px;margin:28px auto 0;font-weight:300}.vvid p{margin:0 0 8px}
 .vfr{position:relative;aspect-ratio:16/9;background:#000}.vfr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.vfr.vfb{aspect-ratio:9/16;max-width:340px}.vvid>*+*{margin-top:24px}.vrow{display:flex;gap:24px;flex-wrap:wrap}.vrow .vfr{flex:1 1 300px}@media(max-width:640px){.vrow{display:block}.vrow>*+*{margin-top:24px}}.vfr.vig{aspect-ratio:auto;height:640px;max-width:400px;background:none}
+.vfr.vfb{aspect-ratio:9/16;max-width:340px}.vvid>*+*{margin-top:24px}.vrow{display:flex;gap:24px;flex-wrap:wrap}.vrow .vfr{flex:1 1 300px}@media(max-width:640px){.vrow{display:block}.vrow>*+*{margin-top:24px}}.vfr.vig{aspect-ratio:9/16;max-width:340px;overflow:hidden;container-type:inline-size}.vfr.vig iframe{inset:auto;left:-21.3cqw;top:calc(-54px - .25cqw);width:142.6cqw;height:calc(54px + 178.25cqw)}
 @media(max-width:900px){.services{grid-template-columns:1fr;gap:32px}.services>div{padding-right:0}section.text{grid-template-columns:1fr;gap:24px}section.text>:nth-child(2){grid-column:auto}}
 @media(max-width:700px){.car{height:62svh;min-height:0}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}header img{width:130px}.nav{gap:20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -149,6 +149,7 @@ const T={
   s2h:"Architectural acoustics",s2:"Acoustic design within the professional team: isolation between uses, equipment noise, rooms. Drawings and details, phase by phase, through to construction.",
   s3h:"Soundproofing",s3:"Diagnosis, recommendations and isolation drawings, for new or existing buildings: walls, floors, ceilings, doors, windows, ventilation.",
   avec:"With",photo:"Photo",press:"Press",site:"Website",n4:"Index",n5:"Press",more:"Project index →",video:"Music video shot in the studio",vlink:"Video",prev:"←",next:"→",close:"Close ✕"}};
+// CHECK EVERY TIME THE SITE IS TOUCHED: Instagram reels are cropped to the video only (CSS .vfr.vig, header 54px, 4:5 box, 9:16 column) — screenshot a page with reels (Dandurand) on desktop and phone; if Instagram changed its layout the crop shifts.
 // [slug, name, thumb, photo count, credit lines [who, role fr, role en], per-photo credits, press, client site, video (optional, under the credits); then optional extra videos: [YouTube id | Facebook URL | Instagram reel URL, ...]: YouTube id, or a public Facebook video URL (shown vertical, reel format), or [url, label or [fr, en]] for a plain text link line in the credits]
 const P=[
  ["outpost", ["Outpost, mixage 5.1 et isoloir", "Outpost, 5.1 mix room and vocal booth"], "p01", 5, [["Grantham Acoustique", "design, acoustique et insonorisation des salles", "design, room acoustics and soundproofing"], ["Antarès Rénovation", "construction", "construction"]], [], [], "https://www.outpostmtl.com"],
