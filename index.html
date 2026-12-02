@@ -124,6 +124,7 @@ footer{padding:48px var(--pad) 32px;font-size:12px;color:var(--mute)}
 </style>
 </head>
 <body>
+<!-- Static French text and project grid are pre-filled from T and P below (the script re-renders them on load) so search engines read them without running the page. After changing T or P, re-run prerender_home.py (Website V0 folder) before pushing. -->
 <header>
  <a href="#" aria-label="Grantham Acoustique"><img src="img/wordmark-noir.svg" alt="Grantham Acoustique"></a>
  <div class="lang" role="group" aria-label="Langue / Language"><button data-l="fr" aria-pressed="true">FR</button> | <button data-l="en" aria-pressed="false">EN</button></div>
@@ -136,28 +137,28 @@ footer{padding:48px var(--pad) 32px;font-size:12px;color:var(--mute)}
  <span class="cap" data-cap></span>
 </div>
 <div class="under">
- <div class="lines"><p class="line" data-t="tagline"></p><p class="line2" data-t="tagline2"></p></div>
- <nav class="nav"><a href="#realisations" data-t="n1"></a><a href="#services" data-t="n2"></a><a href="#contact" data-t="n3"></a><a href="projets/" data-t="n4"></a><a href="presse/" data-t="n5"></a></nav>
+ <div class="lines"><h1 class="line" data-t="tagline">Grantham Acoustique conçoit des studios d’enregistrement, de mixage et de postproduction, pour le son et l’image.</h1><p class="line2" data-t="tagline2">Acoustique architecturale et insonorisation.</p></div>
+ <nav class="nav"><a href="#realisations" data-t="n1">Réalisations</a><a href="#services" data-t="n2">Services</a><a href="#contact" data-t="n3">Contact</a><a href="projets/" data-t="n4">Index</a><a href="presse/" data-t="n5">Presse</a></nav>
 </div>
 
-<p class="head" id="realisations" data-t="n1"></p>
-<div class="grid" data-grid></div>
-<p class="more"><a href="projets/" data-t="more"></a></p>
+<p class="head" id="realisations" data-t="n1">Réalisations</p>
+<div class="grid" data-grid><button data-open="outpost"><img src="img/p01.jpg" alt="Outpost, mixage 5.1 et isoloir" loading="lazy"><span>Outpost, mixage 5.1 et isoloir</span></button><button data-open="parade"><img src="img/p04.jpg" alt="Parade Studios" loading="lazy"><span>Parade Studios</span></button><button data-open="circonflexe"><img src="img/p03.jpg" alt="Studio Circonflex" loading="lazy"><span>Studio Circonflex</span></button><button data-open="studio-3"><img src="img/p11.jpg" alt="Planet Studios, Studio 3" loading="lazy"><span>Planet Studios, Studio 3</span></button><button data-open="outpost-suite"><img src="img/p24.jpg" alt="Outpost, mixage cinéma Dolby Atmos" loading="lazy"><span>Outpost, mixage cinéma Dolby Atmos</span></button><button data-open="cinema-moderne"><img src="img/p19.jpg" alt="Cinéma Moderne, salle Dolby Atmos" loading="lazy"><span>Cinéma Moderne, salle Dolby Atmos</span></button><button data-open="dandurand"><img src="img/p08.jpg" alt="Studio Dandurand" loading="lazy"><span>Studio Dandurand</span></button><button data-open="cult-nation"><img src="img/p14.jpg" alt="Cult Nation" loading="lazy"><span>Cult Nation</span></button><button data-open="makina"><img src="img/p02.jpg" alt="Makina" loading="lazy"><span>Makina</span></button><button data-open="evil-eye"><img src="img/p05.jpg" alt="Studio Evil Eye" loading="lazy"><span>Studio Evil Eye</span></button><button data-open="gamma"><img src="img/p15.jpg" alt="Gamma Recording" loading="lazy"><span>Gamma Recording</span></button><button data-open="lamajeure"><img src="img/p10.jpg" alt="Lamajeure, Studio F" loading="lazy"><span>Lamajeure, Studio F</span></button><button data-open="pixel-audio"><img src="img/p20.jpg" alt="Pixel Audio, régie Dolby Atmos et isoloir" loading="lazy"><span>Pixel Audio, régie Dolby Atmos et isoloir</span></button><button data-open="ian-kelly"><img src="img/p09.jpg" alt="Ian Kelly" loading="lazy"><span>Ian Kelly</span></button><button data-open="treehouse"><img src="img/p12.jpg" alt="Treehouse" loading="lazy"><span>Treehouse</span></button><button data-open="lamajeure-d"><img src="img/p23.jpg" alt="Lamajeure, Studio D, mixage 5.1" loading="lazy"><span>Lamajeure, Studio D, mixage 5.1</span></button><button data-open="tone"><img src="img/p07.jpg" alt="Tone Studio" loading="lazy"><span>Tone Studio</span></button><button data-open="phi"><img src="img/p16.jpg" alt="Centre PHI, Habitat sonore" loading="lazy"><span>Centre PHI, Habitat sonore</span></button><button data-open="fonetik"><img src="img/p17.jpg" alt="Studio Edgar, aujourd’hui fo.ne.tik" loading="lazy"><span>Studio Edgar, aujourd’hui fo.ne.tik</span></button><button data-open="le-hublot"><img src="img/p18.jpg" alt="Studio Le Hublot" loading="lazy"><span>Studio Le Hublot</span></button><button data-open="beam"><img src="img/p21.jpg" alt="Le BEAM, Sanctuaire 5.1" loading="lazy"><span>Le BEAM, Sanctuaire 5.1</span></button><button data-open="ryan-morey"><img src="img/p22.jpg" alt="Ryan Morey Mastering" loading="lazy"><span>Ryan Morey Mastering</span></button><button data-open="la-shop"><img src="img/p13.jpg" alt="La Shop" loading="lazy"><span>La Shop</span></button><button data-open="codell"><img src="img/p06.jpg" alt="Codell Audio" loading="lazy"><span>Codell Audio</span></button></div>
+<p class="more"><a href="projets/" data-t="more">Index des projets →</a></p>
 
 <section class="text" id="services">
- <h2 data-t="n2"></h2>
+ <h2 data-t="n2">Services</h2>
  <div>
  <div class="services">
-  <div><h3 data-t="s1h"></h3><p data-t="s1"></p></div>
-  <div><h3 data-t="s2h"></h3><p data-t="s2"></p></div>
-  <div><h3 data-t="s3h"></h3><p data-t="s3"></p></div>
- <div><h3 data-t="s4h"></h3><p data-t="s4"></p></div>
+  <div><h3 data-t="s1h">Salles pour le son et l’image</h3><p data-t="s1">Studios, régies, mixage et mastering, postproduction, salles d’écoute. Salles Dolby Atmos et accompagnement pour la certification Feature Studio. Insonorisation, contrôle des modes et des premières réflexions, traitement à large bande.</p></div>
+  <div><h3 data-t="s2h">Acoustique architecturale</h3><p data-t="s2">Conception acoustique au sein de l’équipe de professionnels : isolation acoustique entre usages, bruit des équipements, salles. Plans et détails, par phases, jusqu’au chantier.</p></div>
+  <div><h3 data-t="s3h">Insonorisation</h3><p data-t="s3">Diagnostic, recommandations et plans d’insonorisation, en bâtiment neuf ou existant : murs, planchers, plafonds, portes, fenêtres, ventilation.</p></div>
+ <div><h3 data-t="s4h">Consultation</h3><p data-t="s4">Avis acoustique, revue des plans, problème de bruit entre voisins, évaluation sur place, rapport de recommandations.</p></div>
  </div>
  </div>
 </section>
 
 <section class="text contact" id="contact">
- <h2 data-t="n3"></h2>
+ <h2 data-t="n3">Contact</h2>
  <div>
   <p>Nicolas Grou</p>
   <p><a href="mailto:nicolas@granthamacoustique.com">nicolas@granthamacoustique.com</a></p>
@@ -171,7 +172,7 @@ footer{padding:48px var(--pad) 32px;font-size:12px;color:var(--mute)}
 <div class="viewer" role="dialog" aria-modal="true" aria-labelledby="vtitle">
  <div class="vbar">
   <h2 id="vtitle"></h2>
-  <div class="ctl"><button data-prev data-t="prev"></button><button data-next data-t="next"></button><button data-close data-t="close"></button></div>
+  <div class="ctl"><button data-prev data-t="prev">←</button><button data-next data-t="next">→</button><button data-close data-t="close">Fermer ✕</button></div>
  </div>
  <div class="vbody"></div>
 </div>
@@ -236,7 +237,7 @@ function grid(){document.querySelector("[data-grid]").innerHTML=P.map(p=>`<butto
 grid();
 // carousel
 const car=document.querySelector("[data-car]"),tr=car.querySelector(".track"),cap=car.querySelector("[data-cap]");
-tr.innerHTML=slides.map(([s,k])=>`<img src="img/${s}" alt="${esc(nm(P[byS[k]][1]))}" data-open="${k}">`).join("");
+tr.innerHTML=slides.map(([s,k],i)=>`<img src="img/${s}" alt="${esc(nm(P[byS[k]][1]))}" data-open="${k}" ${i?'loading="lazy"':'fetchpriority="high"'}>`).join("");
 // per-photo notes under a photo in the viewer: {slug: {photo number: [fr, en]}}
 const NOTE={"outpost-suite":{1:["Vue en cours de chantier, photo finale à venir","View during construction, final photo to come"]}};
 const CITY={treehouse:"Sainte-Adèle"};let ci=0;function go(i){ci=(i+slides.length)%slides.length;tr.scrollTo({left:tr.clientWidth*ci,behavior:"smooth"});cap.textContent=(nm(P[byS[slides[ci][1]]][1]).split(",")[0]+", "+(CITY[slides[ci][1]]||"Montréal")).toUpperCase()}
