@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title data-en="Page not found — Grantham Acoustique">Page introuvable — Grantham Acoustique</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--mute:#6f6f6f;--line:#e6e6e6;--pad:max(3vw,16px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px var(--pad)}
+header img{width:150px;display:block}
+.lang{font-size:13px;color:var(--mute)}.lang button{font:inherit;color:inherit;background:none;border:0;padding:2px;cursor:pointer}.lang button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad)}
+section{border-top:1px solid var(--ink);padding-top:14px;max-width:640px}
+.code{margin:0 0 12px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+h1{font-size:28px;font-weight:300;margin:0 0 8px}
+p{margin:0;color:var(--mute);font-weight:300}
+nav{margin-top:32px;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+nav a{padding:12px 0;border-bottom:1px solid var(--line);font-weight:300}
+nav a:hover{color:var(--mute)}
+footer{padding:64px var(--pad) 32px;font-size:12px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header>
+ <a href="/" aria-label="Grantham Acoustique"><img src="/img/wordmark-noir.svg" alt="Grantham Acoustique"></a>
+ <div class="lang"><button data-l="fr" aria-pressed="true">FR</button> | <button data-l="en" aria-pressed="false">EN</button></div>
+</header>
+<main>
+<section>
+ <p class="code">404</p>
+ <h1><span data-en="Page not found">Page introuvable</span></h1>
+ <p><span data-en="This address does not exist, or no longer does.">Cette adresse n’existe pas, ou n’existe plus.</span></p>
+ <nav>
+  <a href="/"><span data-en="← Projects">← Réalisations</span></a>
+  <a href="/projets/"><span data-en="Index of projects">Index des projets</span></a>
+  <a href="/#contact"><span data-en="Contact">Contact</span></a>
+ </nav>
+</section>
+</main>
+<footer>© 2026 Grantham Acoustique</footer>
+<script>
+(function(){var L="fr";try{L=localStorage.getItem("ga-lang")||"fr"}catch(e){}
+var q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="fr")L=q;
+function set(l){L=l;document.documentElement.lang=l;
+document.querySelectorAll("[data-en]").forEach(function(e){if(!e.dataset.fr)e.dataset.fr=e.textContent;e.textContent=l==="en"?e.dataset.en:e.dataset.fr});
+var t=document.querySelector("title");if(!t.dataset.fr)t.dataset.fr=t.textContent;t.textContent=l==="en"?t.dataset.en:t.dataset.fr;
+document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});
+try{localStorage.setItem("ga-lang",l)}catch(e){}}
+document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){set(b.dataset.l)})});
+set(L)})();
+</script>
+</body>
+</html>
