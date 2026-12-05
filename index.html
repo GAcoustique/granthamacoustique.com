@@ -131,7 +131,8 @@ header img{width:150px;display:block}
 @media(hover:none){.car .hb{opacity:.5}}
 .car .hb.pv{left:0}.car .hb.nx{right:0}
 .track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;display:block;cursor:pointer}
-.cap{font-size:12px;letter-spacing:.06em;text-transform:uppercase;position:absolute;right:0;bottom:0;background:#fff;color:#111;padding:6px 10px}
+.prog{position:absolute;left:0;bottom:0;height:2px;background:#fff;width:0;transition:width .6s ease;pointer-events:none}
+.credit{display:flex;justify-content:space-between;gap:16px;margin:8px var(--pad) 0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .under{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;padding:16px var(--pad) 0}
 .under .lines{max-width:62ch;flex:1 1 420px}.under .line{font-size:clamp(18px,1.8vw,24px);font-weight:300;margin:0;line-height:1.35}.under .line2{font-size:15px;color:var(--mute);margin:6px 0 0}
 .nav{display:flex;flex-wrap:wrap;gap:6px 28px;font-size:15px}.nav a{white-space:nowrap}
@@ -190,8 +191,9 @@ footer{padding:48px var(--pad) 32px;font-size:12px;color:var(--mute)}
  <div class="track"></div>
  <button class="hb pv" data-cprev aria-label="Photo précédente / Previous photo"><svg width="16" height="28" viewBox="0 0 14 22" aria-hidden="true"><path d="M12 1 2 11l10 10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
  <button class="hb nx" data-cnext aria-label="Photo suivante / Next photo"><svg width="16" height="28" viewBox="0 0 14 22" aria-hidden="true"><path d="M2 1l10 10L2 21" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
- <span class="cap" data-cap></span>
+ <span class="prog" data-prog></span>
 </div>
+<div class="credit"><span data-cap></span><span data-cnt></span></div>
 <div class="under">
  <div class="lines"><h1 class="line" data-t="tagline">Grantham Acoustique conçoit des studios d’enregistrement, de mixage et de postproduction, pour le son et l’image.</h1><p class="line2" data-t="tagline2">Acoustique architecturale et insonorisation.</p></div>
  <nav class="nav"><a href="#realisations" data-t="n1">Réalisations</a><a href="#services" data-t="n2">Services</a><a href="a-propos/" data-t="n6">À propos</a><a href="#contact" data-t="n3">Contact</a><a href="projets/" data-t="n4">Index</a><a href="presse/" data-t="n5">Presse</a></nav>
@@ -292,18 +294,18 @@ function lang(l){L=l;document.documentElement.lang=l;
 function grid(){document.querySelector("[data-grid]").innerHTML=P.map(p=>`<button data-open="${p[0]}"><img src="img/${p[2]}.jpg" alt="${esc(nm(p[1]))}" loading="lazy"><span>${esc(nm(p[1]))}</span></button>`).join("")}
 grid();
 // carousel
-const car=document.querySelector("[data-car]"),tr=car.querySelector(".track"),cap=car.querySelector("[data-cap]");
+const car=document.querySelector("[data-car]"),tr=car.querySelector(".track"),cap=document.querySelector("[data-cap]"),cnt=document.querySelector("[data-cnt]"),prog=car.querySelector("[data-prog]");
 tr.innerHTML=slides.map(([s,k],i)=>`<img src="img/${s}" alt="${esc(nm(P[byS[k]][1]))}" data-open="${k}" ${i?'loading="lazy"':'fetchpriority="high"'}>`).join("");
 // per-photo notes under a photo in the viewer: {slug: {photo number: [fr, en]}}
 const NOTE={"outpost-suite":{1:["Vue en cours de chantier, photo finale à venir","View during construction, final photo to come"]}};
-const CITY={treehouse:"Sainte-Adèle"};let ci=0;function go(i){ci=(i+slides.length)%slides.length;tr.scrollTo({left:tr.clientWidth*ci,behavior:"smooth"});cap.textContent=(nm(P[byS[slides[ci][1]]][1]).split(",")[0]+", "+(CITY[slides[ci][1]]||"Montréal")).toUpperCase()}
+const CITY={treehouse:"Sainte-Adèle"};let ci=0;function setCap(){cap.textContent=(nm(P[byS[slides[ci][1]]][1]).split(",")[0]+", "+(CITY[slides[ci][1]]||"Montréal")).toUpperCase();cnt.textContent=String(ci+1).padStart(2,"0")+" / "+String(slides.length).padStart(2,"0");prog.style.width=((ci+1)/slides.length*100)+"%"}function go(i){ci=(i+slides.length)%slides.length;tr.scrollTo({left:tr.clientWidth*ci,behavior:"smooth"});setCap()}
 go(0);
 car.querySelector("[data-cprev]").addEventListener("click",e=>{e.stopPropagation();go(ci-1)});
 car.querySelector("[data-cnext]").addEventListener("click",e=>{e.stopPropagation();go(ci+1)});
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let paused=false;car.addEventListener("pointerenter",()=>paused=true);car.addEventListener("pointerleave",()=>paused=false);
 if(!reduce)setInterval(()=>{if(!paused&&cur<0&&!document.hidden)go(ci+1)},5500);
-tr.addEventListener("scroll",()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);if(i!==ci&&i>=0&&i<slides.length){ci=i;cap.textContent=(nm(P[byS[slides[ci][1]]][1]).split(",")[0]+", "+(CITY[slides[ci][1]]||"Montréal")).toUpperCase()}},{passive:true});
+tr.addEventListener("scroll",()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);if(i!==ci&&i>=0&&i<slides.length){ci=i;setCap()}},{passive:true});
 addEventListener("resize",()=>go(ci));
 // viewer
 const V=document.querySelector(".viewer"),VB=V.querySelector(".vbody");let cur=-1,lastFocus=null;

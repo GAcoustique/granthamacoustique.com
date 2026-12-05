@@ -39,8 +39,7 @@ header img{width:150px;display:block}
 .nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 figure{margin:0;position:relative;background:var(--ink)}
 figure img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:2.39/1;object-fit:cover;object-position:50% 83.6%}
-.cap{font-size:12px;letter-spacing:.06em;text-transform:uppercase;position:absolute;right:0;bottom:0;background:var(--bg);color:var(--ink);padding:6px 10px}
-.credit{font-size:12px;color:var(--mute);margin:8px 0 0;text-align:right}
+.credit{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--mute);margin:8px 0 0}.credit .cap{font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 section.text{border-top:1px solid var(--line);margin-top:32px;padding-block:40px 8px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 section.text>:nth-child(2){grid-column:2/-1}
 section.text h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:500;margin:4px 0 0}
@@ -94,9 +93,8 @@ footer{padding-block:48px 32px;font-size:12px;color:var(--mute)}
 </div>
 <figure>
  <img src="../img/a-propos/nicolas-grou-outpost.jpg" width="2560" height="1707" alt="Nicolas Grou à Outpost, Montréal">
- <span class="cap" data-t="cap"></span>
 </figure>
-<p class="credit" data-t="credit"></p>
+<div class="credit"><span class="cap" data-t="cap"></span><span data-t="credit"></span></div>
 <section class="text">
  <h2 data-t="h1"></h2>
  <div>
